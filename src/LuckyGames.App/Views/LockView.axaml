@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LuckyGames.App.ViewModels"
+             xmlns:controls="using:LuckyGames.App.Controls"
+             x:Class="LuckyGames.App.Views.LockView"
+             x:DataType="vm:MainViewModel">
+  <Border Classes="card" MaxWidth="480" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="36">
+    <StackPanel Spacing="14">
+      <Grid Width="168" Height="168" HorizontalAlignment="Center">
+        <controls:TimeRing Progress="{Binding RemainingRatio}" Tone="{Binding Tone}"/>
+        <TextBlock Text="{Binding RemainingText}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FB7185"/>
+      </Grid>
+      <TextBlock Text="{Binding LockTitle}" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+      <TextBlock Classes="muted" TextAlignment="Center" Text="{Binding LockDetail}" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding LockFootnote}" Classes="muted" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+      <TextBox Classes="field" PlaceholderText="PIN phụ huynh" PasswordChar="●" MaxLength="8" Text="{Binding LockPin}"/>
+      <TextBlock Classes="error" Text="{Binding LockMessage}" IsVisible="{Binding HasLockMessage}"/>
+      <Button Classes="primary" Content="Mở cài đặt" Command="{Binding UnlockLockCommand}"/>
+    </StackPanel>
+  </Border>
+</UserControl>

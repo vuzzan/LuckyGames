@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LuckyGames.App/LuckyGames.App.csproj" />
+    <Project Path="src/LuckyGames.Core/LuckyGames.Core.csproj" />
+    <Project Path="src/LuckyGames.Platform/LuckyGames.Platform.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LuckyGames.Core.Tests/LuckyGames.Core.Tests.csproj" />
+  </Folder>
+</Solution>

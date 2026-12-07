@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LuckyGames.App.ViewModels"
+             x:Class="LuckyGames.App.Views.SettingsView"
+             x:DataType="vm:MainViewModel">
+  <Border Classes="card">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Cài đặt phụ huynh" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Classes="muted" Text="Giờ chơi và process ở bên trái. Telegram và giới thiệu ở bên phải."/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Classes="quiet" Content="Xong" Command="{Binding CloseSettingsCommand}"/>
+          <Button Classes="primary" Content="Lưu" Command="{Binding SaveSettingsCommand}" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+
+      <Grid ColumnDefinitions="*,320" ColumnSpacing="16">
+        <TabControl Classes="sections" Grid.Column="0">
+          <TabItem Header="Giờ chơi" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ScrollViewer>
+              <StackPanel Spacing="12" Margin="0,12,8,0">
+                <TextBlock Text="Hạn mức mỗi ngày" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="choice" Content="30 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="30"/>
+                  <Button Classes="choice" Content="60 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="60"/>
+                  <Button Classes="choice" Content="90 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="90"/>
+                  <Button Classes="choice" Content="120 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="120"/>
+                </StackPanel>
+                <TextBox Classes="field" PlaceholderText="Số phút, từ 1 đến 1440" Text="{Binding LimitInput}" MaxWidth="280" HorizontalAlignment="Left"/>
+
+                <TextBlock Text="Cộng thêm cho hôm nay" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                <TextBlock Classes="muted" Text="Phút cộng thêm chỉ có hiệu lực đến 00:00 hôm nay."/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="choice" Content="+15 phút" Command="{Binding AddBonusCommand}" CommandParameter="15"/>
+                  <Button Classes="choice" Content="+30 phút" Command="{Binding AddBonusCommand}" CommandParameter="30"/>
+                  <Button Classes="choice" Content="+60 phút" Command="{Binding AddBonusCommand}" CommandParameter="60"/>
+                </StackPanel>
+
+                <TextBlock Text="Khung giờ trong tuần" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <ToggleSwitch IsChecked="{Binding UseWeeklyHours}"/>
+                  <TextBlock Text="Chỉ cho chơi trong khung giờ" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Classes="muted" Text="Mỗi ngày có khung 1. Bật khung 2 nếu muốn thêm một khoảng nữa, ví dụ trưa và tối. Bỏ chọn một ngày thì ngày đó không được chơi. Đến đúng giờ kết thúc thì game bị đóng, dù vẫn còn phút."/>
+                <StackPanel Spacing="8" IsEnabled="{Binding UseWeeklyHours}">
+                  <ItemsControl ItemsSource="{Binding WeekDays}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:DayScheduleItem">
+                        <Border Classes="row" Padding="12,10" Margin="0,0,0,8">
+                          <StackPanel Spacing="8">
+                            <CheckBox Content="{Binding Label}" IsChecked="{Binding Enabled}" FontWeight="SemiBold"/>
+                            <Grid ColumnDefinitions="72,76,20,76" ColumnSpacing="8" IsEnabled="{Binding Enabled}">
+                              <TextBlock Text="Khung 1" VerticalAlignment="Center"/>
+                              <TextBox Grid.Column="1" Classes="clock" Text="{Binding StartText, UpdateSourceTrigger=PropertyChanged}"/>
+                              <TextBlock Grid.Column="2" Classes="muted" Text="–" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                              <TextBox Grid.Column="3" Classes="clock" Text="{Binding EndText, UpdateSourceTrigger=PropertyChanged}"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="72,Auto,76,20,76" ColumnSpacing="8" IsEnabled="{Binding Enabled}">
+                              <TextBlock Text="Khung 2" VerticalAlignment="Center"/>
+                              <CheckBox Grid.Column="1" Content="Thêm" IsChecked="{Binding SecondEnabled}" VerticalAlignment="Center"/>
+                              <TextBox Grid.Column="2" Classes="clock" Text="{Binding SecondStartText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding SecondEnabled}"/>
+                              <TextBlock Grid.Column="3" Classes="muted" Text="–" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                              <TextBox Grid.Column="4" Classes="clock" Text="{Binding SecondEndText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding SecondEnabled}"/>
+                            </Grid>
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+
+          <TabItem Header="Process" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ScrollViewer>
+              <StackPanel Spacing="12" Margin="0,12,8,0">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="Danh sách process" FontWeight="SemiBold"/>
+                    <TextBlock Classes="muted" Text="Chỉ các process này mới bị tính giờ và bị đóng khi hết giờ hoặc ngoài khung giờ."/>
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="quiet" Content="Thêm" Command="{Binding AddGameCommand}" VerticalAlignment="Top"/>
+                </Grid>
+                <TextBlock Classes="muted" Text="Chưa có process nào." IsVisible="{Binding HasNoEditorGames}"/>
+                <ItemsControl ItemsSource="{Binding EditorGames}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GameItemViewModel">
+                      <Border Classes="row">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="12"/>
+                          </StackPanel>
+                          <Button Grid.Column="1" Classes="quiet" Content="Xóa" Command="{Binding RemoveCommand}" CommandParameter="{Binding}"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+
+        <ScrollViewer Grid.Column="1">
+          <StackPanel Spacing="16">
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Text="Telegram" FontWeight="SemiBold"/>
+                <TextBlock Classes="muted" Text="Xem game đang chơi, giờ còn lại, và cộng phút bằng plus 10. Telegram không đổi hạn mức hay PIN."/>
+                <TextBox Classes="field" PlaceholderText="Token bot từ BotFather" PasswordChar="●" Text="{Binding TelegramToken}"/>
+                <TextBox Classes="field" IsReadOnly="True" Text="{Binding TelegramHint}" TextWrapping="Wrap" MinHeight="72"/>
+                <Button Classes="quiet" Content="Hủy liên kết" Command="{Binding UnlinkTelegramCommand}" IsVisible="{Binding ShowUnlinkTelegram}" HorizontalAlignment="Left"/>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <TextBlock Text="Giới thiệu" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding CreditLine}" TextWrapping="Wrap"/>
+                <TextBlock Classes="muted" Text="{Binding DownloadLine}" TextWrapping="Wrap"/>
+                <TextBlock Classes="muted" Text="LuckyGames theo dõi giờ chơi game. Hết phút trong ngày, hoặc ngoài khung giờ đã chọn, các process trong danh sách bị đóng. Phần mềm khác vẫn dùng được. PIN phụ huynh mới vào được cài đặt hoặc thoát app."/>
+                <TextBlock Classes="muted" Text="Trẻ có quyền quản trị máy vẫn có thể tắt LuckyGames trong Task Manager. Ứng dụng giảm việc đó bằng khay hệ thống, tự chạy khi mở máy, và yêu cầu PIN khi thoát."/>
+              </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="10">
+              <TextBlock Text="Đổi PIN" FontWeight="SemiBold"/>
+              <TextBox Classes="field" PlaceholderText="PIN mới" PasswordChar="●" MaxLength="8" Text="{Binding NewPin}"/>
+              <TextBox Classes="field" PlaceholderText="Nhập lại PIN mới" PasswordChar="●" MaxLength="8" Text="{Binding NewPinConfirm}"/>
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <ToggleSwitch IsChecked="{Binding StartWithSystem}"/>
+                <TextBlock Text="Chạy cùng hệ thống" VerticalAlignment="Center" TextWrapping="Wrap"/>
+              </StackPanel>
+              <TextBlock Classes="ok" Text="{Binding SettingsMessage}" IsVisible="{Binding ShowSettingsSuccess}"/>
+              <TextBlock Classes="error" Text="{Binding SettingsMessage}" IsVisible="{Binding SettingsMessageIsError}"/>
+              <Button Classes="danger" Content="Thoát LuckyGames" Command="{Binding ExitCommand}" HorizontalAlignment="Left"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </Border>
+</UserControl>

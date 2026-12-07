@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LuckyGames.App.ViewModels"
+             x:Class="LuckyGames.App.Views.SetupView"
+             x:DataType="vm:MainViewModel">
+  <Grid ColumnDefinitions="1.05*,1*" ColumnSpacing="20">
+    <Border Classes="card" Background="#111A2E">
+      <StackPanel VerticalAlignment="Center" Spacing="18" MaxWidth="420">
+        <TextBlock Text="Giờ chơi trong tầm tay" FontSize="36" FontWeight="Bold" TextWrapping="Wrap"/>
+        <TextBlock Classes="muted" FontSize="15"
+                   Text="Đặt số phút mỗi ngày và chọn game cần theo dõi. Hết giờ, những game đó sẽ đóng. Máy vẫn dùng được cho việc khác."/>
+        <TextBlock Classes="muted" Text="Chỉ phụ huynh biết PIN mới đổi được hạn mức hoặc thoát ứng dụng."/>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Column="1" Classes="card">
+      <ScrollViewer>
+        <StackPanel Spacing="14">
+          <TextBlock Text="Thiết lập lần đầu" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Classes="muted" Text="PIN 4 đến 8 chữ số"/>
+          <TextBox Classes="field" PlaceholderText="PIN phụ huynh" PasswordChar="●" MaxLength="8" Text="{Binding Pin}"/>
+          <TextBox Classes="field" PlaceholderText="Nhập lại PIN" PasswordChar="●" MaxLength="8" Text="{Binding PinConfirm}"/>
+
+          <TextBlock Classes="muted" Text="Phút được chơi mỗi ngày" Margin="0,6,0,0"/>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="choice" Content="30 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="30"/>
+            <Button Classes="choice" Content="60 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="60"/>
+            <Button Classes="choice" Content="90 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="90"/>
+            <Button Classes="choice" Content="120 phút" Command="{Binding ChooseLimitCommand}" CommandParameter="120"/>
+          </StackPanel>
+          <TextBox Classes="field" PlaceholderText="Số phút" Text="{Binding LimitInput}"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <ToggleSwitch IsChecked="{Binding StartWithSystem}"/>
+            <TextBlock Text="Chạy cùng hệ thống" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Game theo dõi" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <Button Grid.Column="1" Classes="quiet" Content="Thêm game" Command="{Binding AddGameCommand}"/>
+          </Grid>
+          <TextBlock Classes="muted" Text="Có thể bỏ qua và thêm sau trong Cài đặt."
+                     IsVisible="{Binding HasNoEditorGames}"/>
+          <ItemsControl ItemsSource="{Binding EditorGames}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:GameItemViewModel">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                      <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="12"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="quiet" Content="Xóa" Command="{Binding RemoveCommand}" CommandParameter="{Binding}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <TextBlock Classes="error" Text="{Binding SetupMessage}" IsVisible="{Binding HasSetupMessage}"/>
+          <Button Classes="primary" Content="Bắt đầu theo dõi" Command="{Binding CompleteSetupCommand}"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

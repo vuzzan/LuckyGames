@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LuckyGames.App.Views.PinWindow"
+        Title="PIN phụ huynh"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B1220"
+        Foreground="#F8FAFC"
+        FontFamily="Inter, Segoe UI, sans-serif">
+  <StackPanel Margin="28" Spacing="12">
+    <TextBlock x:Name="PromptText" Text="Nhập PIN phụ huynh" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <TextBox x:Name="PinBox" Classes="field" PlaceholderText="PIN" PasswordChar="●" MaxLength="8"/>
+    <TextBlock x:Name="ErrorText" Classes="error" Text="" IsVisible="False"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Classes="quiet" Content="Hủy" Click="OnCancel"/>
+      <Button Classes="primary" Content="Xác nhận" Click="OnConfirm" HorizontalAlignment="Center"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

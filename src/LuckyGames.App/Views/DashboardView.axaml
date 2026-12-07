@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LuckyGames.App.ViewModels"
+             xmlns:controls="using:LuckyGames.App.Controls"
+             x:Class="LuckyGames.App.Views.DashboardView"
+             x:DataType="vm:MainViewModel">
+  <Grid ColumnDefinitions="380,*" ColumnSpacing="20">
+    <Border Classes="card">
+      <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="Còn lại hôm nay" Classes="muted" HorizontalAlignment="Center"/>
+        <Grid Width="250" Height="250">
+          <controls:TimeRing Progress="{Binding RemainingRatio}" Tone="{Binding Tone}"/>
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="2">
+            <TextBlock Text="{Binding RemainingText}" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+            <TextBlock Text="trước 00:00" Classes="muted" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        <TextBlock Text="{Binding UsageLine}" Classes="muted" HorizontalAlignment="Center" TextAlignment="Center" Margin="12,8,12,0"/>
+        <TextBlock Text="{Binding ScheduleLine}" HorizontalAlignment="Center" TextAlignment="Center" Margin="12,4,12,0" IsVisible="{Binding ShowScheduleLine}"/>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Column="1" Classes="card">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,16">
+          <TextBlock Text="Game đang theo dõi" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Classes="muted" Text="Chỉ các game này mới bị tính giờ. Hết hạn mức thì chúng bị đóng, ứng dụng khác vẫn mở được."/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Classes="muted" Margin="0,12,0,0"
+                   Text="Đóng cửa sổ sẽ thu nhỏ xuống khay hệ thống. Thoát hẳn cần PIN phụ huynh."/>
+        <TextBlock Text="Chưa chọn game nào. Bấm Cài đặt để thêm."
+                   Classes="muted"
+                   IsVisible="{Binding HasNoGames}"
+                   Margin="0,12,0,0"/>
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding DashboardGames}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:GameItemViewModel">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Panel Width="12" VerticalAlignment="Center">
+                      <Ellipse Width="8" Height="8" Fill="#2DD4BF" IsVisible="{Binding IsRunning}"/>
+                      <Ellipse Width="8" Height="8" Fill="#334155" IsVisible="{Binding !IsRunning}"/>
+                    </Panel>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="{Binding StateText}" Classes="muted"/>
+                      </Grid>
+                      <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="12"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:LuckyGames.App.Views"
+        x:Class="LuckyGames.App.Views.GamePickerWindow"
+        Title="Thêm game"
+        Width="680"
+        Height="560"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B1220"
+        Foreground="#F8FAFC"
+        FontFamily="Inter, Segoe UI, sans-serif">
+  <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto,Auto">
+    <TextBlock Text="Chọn chương trình đang chạy hoặc tệp thực thi của game." FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <TextBox x:Name="FilterBox" Grid.Row="1" Classes="field" PlaceholderText="Lọc theo tên" Margin="0,14,0,12" TextChanged="OnFilterChanged"/>
+    <ListBox x:Name="ProcessList" Grid.Row="2" Background="#10192B">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="views:ProcessRow">
+          <StackPanel Margin="2" Spacing="2">
+            <TextBlock Text="{Binding ProcessName}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Subtitle}" Foreground="#94A3B8" FontSize="12"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock x:Name="InfoText" Grid.Row="3" Classes="error" Margin="0,10,0,0" IsVisible="False"/>
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,14,0,0">
+      <Button Classes="quiet" Content="Hủy" Click="OnCancel"/>
+      <Button Classes="quiet" Content="Chọn tệp" Click="OnBrowse"/>
+      <Button Classes="primary" Content="Dùng chương trình này" Click="OnUseProcess" HorizontalAlignment="Center"/>
+    </StackPanel>
+  </Grid>
+</Window>

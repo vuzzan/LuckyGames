@@ -1,0 +1,129 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="#94A3B8"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="#FB7185"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+
+  <Style Selector="TextBlock.ok">
+    <Setter Property="Foreground" Value="#2DD4BF"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="#162033"/>
+    <Setter Property="BorderBrush" Value="#243044"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="20"/>
+    <Setter Property="Padding" Value="24"/>
+  </Style>
+
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="#10192B"/>
+    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="Padding" Value="16"/>
+  </Style>
+
+  <Style Selector="TabControl.sections">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Padding" Value="0"/>
+  </Style>
+
+  <Style Selector="TabControl.sections > TabItem">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Padding" Value="16,8"/>
+  </Style>
+
+  <Style Selector="Border.row">
+    <Setter Property="Background" Value="#10192B"/>
+    <Setter Property="CornerRadius" Value="14"/>
+    <Setter Property="Padding" Value="14,12"/>
+    <Setter Property="Margin" Value="0,0,0,8"/>
+  </Style>
+
+  <Style Selector="Border.status">
+    <Setter Property="Background" Value="#10192B"/>
+    <Setter Property="BorderBrush" Value="#243044"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="999"/>
+    <Setter Property="Padding" Value="12,6"/>
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="#F5A524"/>
+    <Setter Property="Foreground" Value="#1A1203"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="18,12"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="Button.primary:pointerover">
+    <Setter Property="Background" Value="#FFC14D"/>
+  </Style>
+
+  <Style Selector="Button.primary:pressed">
+    <Setter Property="Background" Value="#E09210"/>
+  </Style>
+
+  <Style Selector="Button.quiet">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#E2E8F0"/>
+    <Setter Property="BorderBrush" Value="#334155"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="14,10"/>
+  </Style>
+
+  <Style Selector="Button.quiet:pointerover">
+    <Setter Property="Background" Value="#1B2740"/>
+  </Style>
+
+  <Style Selector="Button.choice">
+    <Setter Property="Background" Value="#10192B"/>
+    <Setter Property="Foreground" Value="#F8FAFC"/>
+    <Setter Property="BorderBrush" Value="#334155"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="999"/>
+    <Setter Property="Padding" Value="14,8"/>
+  </Style>
+
+  <Style Selector="Button.choice:pointerover">
+    <Setter Property="BorderBrush" Value="#F5A524"/>
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="#3F1D28"/>
+    <Setter Property="Foreground" Value="#FECDD3"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="Padding" Value="14,10"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <Style Selector="TextBox.field">
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="FontSize" Value="15"/>
+  </Style>
+
+  <Style Selector="TextBox.clock">
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="Button:disabled">
+    <Setter Property="Opacity" Value="0.45"/>
+  </Style>
+</Styles>
